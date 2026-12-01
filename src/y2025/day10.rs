@@ -1,5 +1,3 @@
-use std::collections::VecDeque;
-
 use advent_of_code_data as aoc;
 use ube::utils::find_ints;
 use yuletide as yt;
@@ -27,6 +25,7 @@ static SOLVER: yt::SolverAutoRegister = yt::SolverAutoRegister {
     },
 };
 
+#[allow(dead_code)]
 #[derive(Debug, PartialEq)]
 struct Machine {
     lights: Vec<bool>,
@@ -34,6 +33,7 @@ struct Machine {
     joltages: Vec<usize>,
 }
 
+#[allow(dead_code)]
 fn parse_manual(input: &str) -> Vec<Machine> {
     // [.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
     input
@@ -63,6 +63,7 @@ fn parse_manual(input: &str) -> Vec<Machine> {
         .collect::<Vec<_>>()
 }
 
+#[allow(dead_code)]
 fn fewest_pushes(machine: &Machine) -> usize {
     let mut was_pushed = Vec::with_capacity(machine.lights.len());
     for _ in 0..was_pushed.len() {
@@ -70,6 +71,8 @@ fn fewest_pushes(machine: &Machine) -> usize {
     }
 
     todo!("implement me! -- day10.rs:72");
+
+    0
 }
 
 /*
