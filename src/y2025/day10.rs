@@ -1,3 +1,5 @@
+use std::collections::VecDeque;
+
 use advent_of_code_data as aoc;
 use ube::utils::find_ints;
 use yuletide as yt;
@@ -61,6 +63,53 @@ fn parse_manual(input: &str) -> Vec<Machine> {
         .collect::<Vec<_>>()
 }
 
+fn fewest_pushes(machine: &Machine) -> usize {
+    let mut was_pushed = Vec::with_capacity(machine.lights.len());
+    for _ in 0..was_pushed.len() {
+        was_pushed.push(false);
+    }
+
+    todo!("implement me! -- day10.rs:72");
+}
+
+/*
+fn fewest_pushes_impl(
+    lights: &mut Vec<bool>,
+    buttons: &Vec<Vec<usize>>,
+    was_pushed: &Vec<bool>,
+    step: usize,
+) -> Option<usize> {
+    if lights.iter().all(|x| *x) {
+        return Some(step);
+    }
+
+    let lowest_count: Option<usize> = None;
+
+    for i in 0..buttons.len() {
+        if !was_pushed[i] {
+            let mut next_lights = lights.clone();
+
+            for x in &buttons[i] {
+                next_lights[*x] = !next_lights[*x];
+            }
+
+            let mut was_pushed = was_pushed.clone();
+            was_pushed[i] = true;
+
+            let next_count = fewest_pushes(lights, buttons, &was_pushed, step + 1);
+
+            if let Some(c) = lowest_count {
+                lowest_count = Some(c.min(next_count));
+            } else {
+                lowest_count = c;
+            }
+        }
+    }
+
+    return lowest_count;
+}
+    */
+
 pub fn day_10_1(args: &yt::SolverArgs) -> yt::Result<aoc::Answer> {
     Err(yt::SolverError::NotFinished)
 }
@@ -102,5 +151,11 @@ mod tests {
 
             // [...#.] (0,2,3,4) (2,13) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
         );
+    }
+
+    #[test]
+    fn check_first_exaple() {
+        let machines = parse_manual("[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}\n[...#.] (0,2,3,4) (2,13) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}");
+        //assert_eq!(fewest_pushes(lights, buttons, was_pushed, step), right_expr);
     }
 }

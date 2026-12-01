@@ -97,6 +97,10 @@ impl<'a, T> Iterator for PairwiseCombinations<'a, T> {
     }
 }
 
+pub struct Combinations<'a, T> {
+    items: &'a [T],
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
