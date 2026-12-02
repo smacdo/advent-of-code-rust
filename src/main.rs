@@ -1,5 +1,6 @@
 mod y2024;
 mod y2025;
+mod y2026;
 
 use advent_of_code_data::{
     client::{Client, WebClient},

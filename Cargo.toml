@@ -28,6 +28,7 @@ tracing = "0.1.41"
 tracing-subscriber = "0.3.18"
 
 [dependencies]
+anyhow.workspace = true
 advent-of-code-data = { path = "./crates/advent-of-code-data" }
 ube = { path = "./crates/ube" }
 yuletide = { path = "./crates/yuletide" }

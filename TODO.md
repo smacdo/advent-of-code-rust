@@ -42,11 +42,14 @@
   - Tests
 - Replace `unwrap()` and `expect(...)` with `Option<T>` and `Result<T,E>` for union_find.rs.
 - Improve counter and union find implementations with fast hashing.
+- Vibe code a vscode extension that adds a "run" action to solution functions in the IDE
 
 # Bugs
 - No warning for overwriting same day
 - Should not fetch input before succesfully running examples
 - AOC session should not be required until input or answer submission invoked
+- Error when submitting answer when the user has already answered the part BUT the answer was not captured in cache
+  (eg it was solved on another computer).
 
 # Missing Tests
 - Client returns encryption error if cached input is encrypted with different password
