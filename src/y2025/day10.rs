@@ -63,6 +63,7 @@ fn parse_manual(input: &str) -> Vec<Machine> {
         .collect::<Vec<_>>()
 }
 
+/*
 #[allow(dead_code)]
 fn fewest_pushes(machine: &Machine) -> usize {
     let mut was_pushed = Vec::with_capacity(machine.lights.len());
@@ -75,7 +76,7 @@ fn fewest_pushes(machine: &Machine) -> usize {
     0
 }
 
-/*
+
 fn fewest_pushes_impl(
     lights: &mut Vec<bool>,
     buttons: &Vec<Vec<usize>>,
@@ -113,7 +114,7 @@ fn fewest_pushes_impl(
 }
     */
 
-pub fn day_10_1(args: &yt::SolverArgs) -> yt::Result<aoc::Answer> {
+pub fn day_10_1(_args: &yt::SolverArgs) -> yt::Result<aoc::Answer> {
     Err(yt::SolverError::NotFinished)
 }
 
@@ -158,7 +159,7 @@ mod tests {
 
     #[test]
     fn check_first_exaple() {
-        let machines = parse_manual("[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}\n[...#.] (0,2,3,4) (2,13) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}");
+        let _machines = parse_manual("[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}\n[...#.] (0,2,3,4) (2,13) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}");
         //assert_eq!(fewest_pushes(lights, buttons, was_pushed, step), right_expr);
     }
 }
