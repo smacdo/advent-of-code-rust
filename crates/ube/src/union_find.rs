@@ -133,6 +133,9 @@ where
         }
 
         c.most_common()
+            .into_iter()
+            .map(|(set_id, count)| (*set_id, count))
+            .collect()
     }
 }
 

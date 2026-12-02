@@ -20,10 +20,11 @@ static SOLVER: yt::SolverAutoRegister = yt::SolverAutoRegister {
     },
     part_two: yt::SolverPart {
         func: day_1_2,
-        examples: &[/*yt::Example {
-            input: "",
-            expected: aoc::Answer::Int(0),
-        }*/],
+        examples: &[yt::Example {
+            input:
+                "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76",
+            expected: aoc::Answer::Int(193050),
+        }],
     },
 };
 
@@ -43,7 +44,7 @@ pub fn day_1_1(args: &yt::SolverArgs) -> yt::Result<aoc::Answer> {
         .most_common()
         .iter()
         .take(3)
-        .fold(1, |acc, (id, _count)| acc * id);
+        .fold(1, |acc, (id, _count)| acc * *id);
 
     Ok(sum.into())
 }
@@ -55,7 +56,7 @@ pub fn day_1_2(args: &yt::SolverArgs) -> yt::Result<aoc::Answer> {
         .iter()
         .rev()
         .take(3)
-        .fold(1, |acc, (id, _count)| acc * id);
+        .fold(1, |acc, (id, _count)| acc * *id);
 
     Ok(sum.into())
 }
