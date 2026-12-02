@@ -5,7 +5,6 @@ authors = ["Scott MacDonald"]
 description = "Advent of Code API for submitting answers and getting inputs"
 edition.workspace = true
 license.workspace = true
-homepage.workspace = true
 repository.workspace = true
 
 [dependencies]
@@ -24,4 +23,3 @@ tempfile.workspace = true
 thiserror.workspace = true
 toml.workspace = true
 tracing.workspace = true
-tracing-subscriber.workspace = true

@@ -5,7 +5,6 @@ authors = ["Scott MacDonald"]
 description = "A collection of data structures, algorithms and utilities that can be used for an assortment of purposes"
 edition.workspace = true
 license.workspace = true
-homepage.workspace = true
 repository.workspace = true
 
 [dependencies]

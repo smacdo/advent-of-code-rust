@@ -21,7 +21,6 @@ dependencies = [
  "thiserror 2.0.21",
  "toml",
  "tracing",
- "tracing-subscriber",
 ]
 
 [[package]]
@@ -32,7 +31,6 @@ dependencies = [
  "anyhow",
  "chrono",
  "clap",
- "either",
  "linkme",
  "regex",
  "tempfile",
@@ -476,12 +474,6 @@ checksum = "d4b8a88685455ed29a21542a33abd9cb6510b6b129abadabdcef0f4c55bc8f61"
 dependencies = [
  "litrs",
 ]
-
-[[package]]
-name = "either"
-version = "1.19.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "encoding_rs"

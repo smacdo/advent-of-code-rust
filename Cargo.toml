@@ -9,7 +9,6 @@ members = ["crates/*"]
 [workspace.package]
 edition = "2021"
 license = "Apache-2.0"
-homepage = "https://github.com/smacdo/advent-of-code-rust"
 repository = "https://github.com/smacdo/advent-of-code-rust"
 
 [workspace.dependencies]
@@ -40,7 +39,6 @@ tracing-subscriber.workspace = true
 
 clap = { version = "4.5.21", features = ["derive"] }
 linkme = "0.3.31"
-either = "1.13.0"
 
 [dev-dependencies]
 tempfile = "3"
