@@ -132,6 +132,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::single_range_in_vec_init)]
     fn merge_single_interval() {
         assert_eq!(merge_intervals(vec![1..=5]), vec![1..=5]);
     }

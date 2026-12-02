@@ -274,7 +274,7 @@ impl<T> Grid<T> {
     /// This iterator will iterate row starting from at the first (top most)
     /// row, and iterate through every column left to right before proceeding to
     /// the next row.
-    pub fn iter(&self) -> Cells<T> {
+    pub fn iter(&self) -> Cells<'_, T> {
         Cells {
             points: self.points(),
             grid: self,

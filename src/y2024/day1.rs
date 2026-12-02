@@ -46,7 +46,7 @@ pub fn day_1_1(args: &yt::SolverArgs) -> yt::Result<aoc::Answer> {
     // Sum the distance between each pair.
     let mut total_distance = 0;
 
-    for (a, b) in left.into_iter().zip(right.into_iter()) {
+    for (a, b) in left.into_iter().zip(right) {
         let distance = (a - b).abs();
         total_distance += distance;
     }

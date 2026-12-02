@@ -16,7 +16,7 @@ impl Node {
         }
     }
 
-    pub fn edges(&self) -> EdgeIter {
+    pub fn edges(&self) -> EdgeIter<'_> {
         EdgeIter::new(&self.edges)
     }
 }

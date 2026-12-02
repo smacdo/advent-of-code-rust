@@ -226,7 +226,7 @@ impl Answers {
                 let s = f.to_string();
                 assert!(!s.contains('\n'));
 
-                writeln!(writer, "{} {}", prefix, &s).unwrap();
+                writeln!(writer, "{} {}", prefix, s).unwrap();
             }
         }
 
