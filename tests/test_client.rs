@@ -78,6 +78,7 @@ fn write_session(config: &Config, session: &Session) {
         .unwrap();
 }
 
+#[allow(clippy::type_complexity)]
 struct TestAdventOfCodeService {
     mock_get_input: Box<dyn Fn(Day, Year, &str) -> Result<String, ServiceError>>,
     mock_submit_answer: Box<dyn Fn(&Answer, Part, Day, Year, &str) -> Result<String, ServiceError>>,
