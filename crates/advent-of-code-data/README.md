@@ -73,17 +73,17 @@ Create a `aoc_settings.toml` file in one of these locations:
 **Linux:**
 - `$XDG_CONFIG_HOME/advent_of_code_data/aoc_settings.toml`
 - `$HOME/.aoc_settings.toml`
-- `.aoc_settings.toml` (current directory)
+- `aoc_settings.toml` (current directory)
 
 **macOS:**
 - `$HOME/Library/Application Support/com.smacdo.advent_of_code_data/aoc_settings.toml`
 - `$HOME/.aoc_settings.toml`
-- `.aoc_settings.toml` (current directory)
+- `aoc_settings.toml` (current directory)
 
 **Windows:**
 - `%APPDATA%/com.smacdo.advent_of_code_data/config/aoc_settings.toml`
 - `%USERPROFILE%/.aoc_settings.toml`
-- `.aoc_settings.toml` (current directory)
+- `aoc_settings.toml` (current directory)
 
 Example configuration file:
 
@@ -95,7 +95,7 @@ session_id = "your_session_cookie_here"
 Configuration is loaded in this order, with later sources overriding earlier ones:
 
 1. User configuration directory or the user's home directory
-2. Current directory (`.aoc_settings.toml`)
+2. Current directory (`aoc_settings.toml`)
 3. Environment variables (highest priority)
 
 This lets you keep global settings in your user directory, override them with project-specific settings, and override those with environment variables.

@@ -22,7 +22,7 @@ cargo run
 ```
 
 **Option 2: Configuration file**
-1. Create `.aoc_settings.toml` in the project root
+1. Create `aoc_settings.toml` in the project root
 2. Add your session and passphrase:
 ```toml
 [client]
