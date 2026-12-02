@@ -13,10 +13,16 @@ jobs:
   ci:
     name: CI
     needs: [test, clippy]
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
-      - name: Done
-        run: exit 0
+      - name: Check required job results
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+          CLIPPY_RESULT: ${{ needs.clippy.result }}
+        run: |
+          printf 'Tests: %s\nFormatting and Clippy: %s\n' "$TEST_RESULT" "$CLIPPY_RESULT"
+          test "$TEST_RESULT" = success && test "$CLIPPY_RESULT" = success
 
   test:
     name: Test
@@ -29,10 +35,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - name: Build
-        run: cargo test --no-run --workspace
       - name: Run tests
-        run: cargo test --workspace
+        run: cargo test --workspace --locked
 
   clippy:
     name: Clippy
@@ -40,5 +44,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - name: Check formatting
+        run: cargo fmt --all -- --check
       - name: Clippy
-        run: cargo clippy
+        run: cargo clippy --workspace --all-targets --locked
