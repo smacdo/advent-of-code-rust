@@ -1,4 +1,8 @@
-use std::{borrow::Borrow, collections::HashMap, hash::Hash};
+use std::{
+    borrow::Borrow,
+    collections::{hash_map, HashMap},
+    hash::Hash,
+};
 
 #[cfg(test)]
 mod tests;
@@ -52,6 +56,13 @@ impl<T> Counter<T> {
     /// Check if the counter is empty (no values have been counted).
     pub fn is_empty(&self) -> bool {
         self.len() == 0
+    }
+
+    /// Get an iterator over each `(value, count)` entry in the counter.
+    pub fn iter(&self) -> Iter<'_, T> {
+        Iter {
+            inner: self.counters.iter(),
+        }
     }
 }
 
@@ -182,3 +193,32 @@ where
 }
 
 impl<T> Eq for Counter<T> where T: Hash + Eq {}
+
+// Iterator suppport for counter
+pub struct Iter<'a, T> {
+    inner: hash_map::Iter<'a, T, usize>,
+}
+
+impl<'a, T> Iterator for Iter<'a, T> {
+    type Item = (&'a T, usize);
+
+    fn next(&mut self) -> Option<Self::Item> {
+        self.inner.next().map(|(k, v)| (k, *v))
+    }
+
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.inner.size_hint()
+    }
+}
+
+impl<T> ExactSizeIterator for Iter<'_, T> {}
+impl<T> std::iter::FusedIterator for Iter<'_, T> {}
+
+impl<'a, T> IntoIterator for &'a Counter<T> {
+    type Item = (&'a T, usize);
+    type IntoIter = Iter<'a, T>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}
