@@ -1,9 +1,10 @@
-use std::{collections::HashMap, hash::Hash};
+use std::{borrow::Borrow, collections::HashMap, hash::Hash};
 
 #[cfg(test)]
 mod tests;
 
 /// A collection that counts the number of times specific values are added to the counter.
+#[derive(Debug, Clone)]
 pub struct Counter<T> {
     counters: HashMap<T, usize>,
 }
@@ -15,16 +16,14 @@ impl<T> Counter<T> {
             counters: Default::default(),
         }
     }
-}
 
-impl<T> Counter<T> {
     /// Clear all values from the counter.
     pub fn clear(&mut self) {
         self.counters.clear();
     }
 
-    /// Return a iterator that iterates over the values in the counter.
-    pub fn elements(&self) -> impl Iterator<Item = &T> {
+    /// Return an iterator that iterates over the values in the counter.
+    pub fn keys(&self) -> impl Iterator<Item = &T> {
         self.counters.keys()
     }
 
@@ -32,13 +31,9 @@ impl<T> Counter<T> {
     pub fn total(&self) -> usize {
         self.counters.values().sum()
     }
-}
 
-impl<T> Counter<T>
-where
-    T: Clone,
-{
     /// Get a vector of the most common values seen by the counter, sorted in descending order.
+    /// Ties are broken in unspecified order and should not be relied upon.
     pub fn most_common(&self) -> Vec<(&T, usize)> {
         let mut elements = self
             .counters
@@ -47,6 +42,16 @@ where
             .collect::<Vec<_>>();
         elements.sort_by_key(|a| std::cmp::Reverse(a.1));
         elements
+    }
+
+    /// Get the number of unique values in the counter.
+    pub fn len(&self) -> usize {
+        self.counters.len()
+    }
+
+    /// Check if the counter is empty (no values have been counted).
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
     }
 }
 
@@ -63,24 +68,32 @@ where
     /// Add `n` occurrences of the value `v` to the counter. The updated count for `v` will be
     /// returned.
     pub fn add_count(&mut self, v: T, n: usize) -> usize {
-        if n > 0 {
+        if n == 0 {
+            *self.counters.get(&v).unwrap_or(&0)
+        } else {
             let count = self.counters.entry(v).or_default();
             *count = count.saturating_add(n);
             *count
-        } else {
-            0
         }
     }
 
     /// Remove one occurrence of the value `v` from the counter. The updated count for `v` will be
     /// returned. If the count for `v` drops to `0` it will be removed from the counter.
-    pub fn sub(&mut self, v: &T) -> Option<usize> {
-        self.subtract_count(v, 1)
+    pub fn sub<Q>(&mut self, v: &Q) -> Option<usize>
+    where
+        T: Borrow<Q>,
+        Q: Hash + Eq + ?Sized,
+    {
+        self.sub_count(v, 1)
     }
 
     /// Remove `n` occurrences of the value `v` from the counter. The updated count for `v` will be
     /// returned. If the count for `v` drops to `0` it will be removed from the counter.
-    pub fn subtract_count(&mut self, v: &T, n: usize) -> Option<usize> {
+    pub fn sub_count<Q>(&mut self, v: &Q, n: usize) -> Option<usize>
+    where
+        T: Borrow<Q>,
+        Q: Hash + Eq + ?Sized,
+    {
         let mut result: Option<usize> = None;
 
         if let Some(count) = self.counters.get_mut(v) {
@@ -97,7 +110,11 @@ where
 
     /// Remove the value `v` from the counter, and return the count for `v` if it was tracked by the
     /// counter.
-    pub fn remove(&mut self, v: &T) -> Option<usize> {
+    pub fn remove<Q>(&mut self, v: &Q) -> Option<usize>
+    where
+        T: Borrow<Q>,
+        Q: Hash + Eq + ?Sized,
+    {
         match self.counters.remove(v) {
             Some(count) if count > 0 => Some(count),
             _ => None,
@@ -105,15 +122,20 @@ where
     }
 
     /// Get the count for value `v`, or return zero if the value was not present in the counter.
-    ///
-    /// This method does not distinguish between a value not being added to the counter, and callers
-    /// that reduced a value's count to zero.
-    pub fn get(&self, v: &T) -> usize {
+    pub fn get<Q>(&self, v: &Q) -> usize
+    where
+        T: Borrow<Q>,
+        Q: Hash + Eq + ?Sized,
+    {
         *self.counters.get(v).unwrap_or(&0)
     }
 
     /// Check if the value `v` was added to the counter.
-    pub fn exists(&self, v: &T) -> bool {
+    pub fn contains<Q>(&self, v: &Q) -> bool
+    where
+        T: Borrow<Q>,
+        Q: Hash + Eq + ?Sized,
+    {
         self.counters.contains_key(v)
     }
 }
@@ -149,3 +171,14 @@ where
         }
     }
 }
+
+impl<T> PartialEq for Counter<T>
+where
+    T: Hash + Eq,
+{
+    fn eq(&self, other: &Self) -> bool {
+        self.counters == other.counters
+    }
+}
+
+impl<T> Eq for Counter<T> where T: Hash + Eq {}
